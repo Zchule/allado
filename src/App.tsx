@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Home, 
   Compass, 
@@ -37,6 +37,7 @@ import ChatModal from './components/ChatModal';
 import SavedScreen from './components/SavedScreen';
 import PublishScreen from './components/PublishScreen';
 import ProfileScreen from './components/ProfileScreen';
+import GoogleMapView, { GoogleMapViewHandle } from './components/map/GoogleMapView';
 
 export default function App() {
   // Global States
@@ -64,6 +65,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [mapZoom, setMapZoom] = useState(14);
+  const desktopMapRef = useRef<GoogleMapViewHandle>(null);
   const [showLocationSelect, setShowLocationSelect] = useState(false);
   const [showNotificationToast, setShowNotificationToast] = useState(false);
 
@@ -547,106 +549,29 @@ export default function App() {
                 )}
               </aside>
 
-              {/* Right Column Area: Exquisite interactive High-Fidelity Map content */}
-              <div className="flex-1 h-full bg-[#e3ecf5] relative select-none">
-                
-                {/* Decorative High Fidelity Mock Map graphic illustration */}
-                <div className="absolute inset-0 bg-cover bg-center pointer-events-none transition-transform duration-700" style={{ 
-                  backgroundImage: `url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7X3Jy3Ew4m-j_BgFDyRMPa27g-N4MbIBDGGQSTTDQOSeRhDTCl9db_8eQFnKfX6-F175XjJB-sIsrGWTP6jwkGAg6q8kLQRtYfoQK6h7A5qomtIyVDEc3gbL8kcLc7DxatPBIMA1k4lu3LJB0PQvMaiZoduGG4CzJE-J2DIS8bKO--jxRVdK9KT3t-i7BSpFXUP5lBbondnvKeWPV5cEsWFWM7ThEKUrmZI261ZiSF81YX2QGN9znnr6cfLSgqORCvt-Yoj-V078')`,
-                  transform: `scale(${1 + (mapZoom - 14) * 0.1})`
-                }}></div>
-
-                {/* Translucent Overlay Filter layer */}
-                <div className="absolute inset-0 bg-[#2B54FF]/5 mix-blend-multiply pointer-events-none"></div>
-
-                {/* Legend Box Overlaid at the Top Right of the Map */}
-                <div className="absolute top-4 right-4 z-20 bg-white/90 backdrop-blur-md border border-slate-100/60 shadow-lg rounded-2xl p-3 flex flex-col gap-1.5 max-w-xs">
-                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">Categorías</span>
-                  <div className="flex items-center gap-4 text-[11px] font-bold text-slate-800">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#1e40af]"></span>
-                      <span>Tech</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#15803d]"></span>
-                      <span>Hogar</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#ea580c]"></span>
-                      <span>Moda</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Active Interactive Price Tags Map Pins precisely layout matching the coordinates */}
-                {filteredProducts.map((p, i) => {
-                  const isSavedSelected = selectedProduct && selectedProduct.id === p.id;
-                  
-                  // Coordinate positions offset mapping
-                  let topPos = '45%';
-                  let leftPos = '50%';
-                  let pinColor = 'bg-[#1e40af]'; // Tech
-                  
-                  if (p.category === 'Tech') pinColor = 'bg-blue-600';
-                  else if (p.category === 'Hogar') pinColor = 'bg-emerald-600';
-                  else if (p.category === 'Moda') pinColor = 'bg-orange-500';
-                  else pinColor = 'bg-indigo-600';
-
-                  if (p.id === 'prod_headphones') { topPos = '30%'; leftPos = '75%'; }
-                  else if (p.id === 'prod_jarron') { topPos = '55%'; leftPos = '85%'; }
-                  else if (p.id === 'prod_libros_diseno') { topPos = '68%'; leftPos = '58%'; }
-                  else if (p.id === 'prod_bici_urbana') { topPos = '38%'; leftPos = '62%'; }
-                  else if (p.id === 'prod_camara') { topPos = '25%'; leftPos = '30%'; }
-                  else if (p.id === 'prod_bici_montana') { topPos = '48%'; leftPos = '42%'; }
-                  else {
-                    topPos = `${35 + (i * 8) % 45}%`;
-                    leftPos = `${25 + (i * 12) % 65}%`;
-                  }
-
-                  return (
-                    <button
-                      key={p.id}
-                      onClick={() => handleSelectProduct(p)}
-                      style={{ top: topPos, left: leftPos }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center group transition-all duration-300 ${
-                        isSavedSelected ? 'scale-125' : 'hover:scale-105'
-                      }`}
-                    >
-                      <div className={`px-3 py-1.5 rounded-xl shadow-xl font-black text-xs text-white uppercase tracking-wider flex items-center gap-1 border-2 border-white transition-all ${
-                        isSavedSelected ? 'bg-[#2B54FF] ring-4 ring-blue-500/30' : pinColor
-                      }`}>
-                        <span>{p.currency} {p.price.toLocaleString()}</span>
-                        {isSavedSelected && <span className="w-1.5 h-1.5 bg-white rounded-full animate-ping inline-block"></span>}
-                      </div>
-                      
-                      {/* marker pointer arrow */}
-                      <div className={`w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent -mt-[1px] ${
-                        isSavedSelected ? 'border-t-blue-600' : 'border-t-white/90'
-                      }`}></div>
-                    </button>
-                  );
-                })}
-
-                {/* Centered User Current Location pulsing blue marker */}
-                <div className="absolute top-[52%] left-[48%] z-30 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-                  <div className="absolute w-12 h-12 rounded-full bg-blue-500/30 border-2 border-blue-400 animate-ping"></div>
-                  <div className="w-5 h-5 bg-[#2B54FF] border-3 border-white rounded-full shadow-2xl z-10"></div>
-                </div>
+              {/* Right Column Area: Real Google Maps */}
+              <div className="flex-1 h-full relative select-none">
+                <GoogleMapView
+                  ref={desktopMapRef}
+                  products={filteredProducts}
+                  activeIndex={filteredProducts.findIndex(p => p.id === selectedProduct?.id)}
+                  onMarkerClick={(index) => handleSelectProduct(filteredProducts[index])}
+                />
 
                 {/* Map Control Widgets floating at the bottom right */}
                 <div className="absolute bottom-6 right-6 z-40 flex flex-col gap-3">
-                  
+
                   {/* Zoom controls card */}
                   <div className="bg-white border border-slate-100 rounded-2xl shadow-xl overflow-hidden flex flex-col p-1.5">
-                    <button 
-                      onClick={() => setMapZoom(prev => Math.min(prev + 1, 16))}
+                    <button
+                      onClick={() => desktopMapRef.current?.zoomIn()}
                       className="w-10 h-10 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-center text-slate-700"
                     >
                       <Plus className="w-4 h-4 font-bold" />
                     </button>
                     <div className="w-6 h-[1px] bg-slate-100 my-1 mx-auto"></div>
-                    <button 
-                      onClick={() => setMapZoom(prev => Math.max(prev - 1, 11))}
+                    <button
+                      onClick={() => desktopMapRef.current?.zoomOut()}
                       className="w-10 h-10 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-center text-slate-700"
                     >
                       <Minus className="w-4 h-4 font-bold" />
@@ -655,11 +580,7 @@ export default function App() {
 
                   {/* Centering locator action button */}
                   <button
-                    onClick={() => {
-                      setMapZoom(14);
-                      setSelectedCategory(null);
-                      setSearchQuery('');
-                    }}
+                    onClick={() => desktopMapRef.current?.locateUser()}
                     title="Centrar Ubicación"
                     className="w-12 h-12 bg-[#2B54FF] hover:bg-blue-700 text-white rounded-full flex items-center justify-center shadow-2xl transition-all active:scale-90"
                   >

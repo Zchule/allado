@@ -70,8 +70,8 @@ export default function PublishScreen({
       distance: 'A solo metros de ti',
       distanceWalk: '1 min caminando',
       seller: seller,
-      latOffset: Math.random() * 40 + 20, // fits nicely on map
-      lngOffset: Math.random() * 40 - 20,
+      lat: -16.5000 + (Math.random() - 0.5) * 0.02,
+      lng: -68.1500 + (Math.random() - 0.5) * 0.02,
       likes: 1
     };
 

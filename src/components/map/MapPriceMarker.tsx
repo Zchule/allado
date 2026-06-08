@@ -15,14 +15,12 @@ interface MapPriceMarkerProps {
 
 export default function MapPriceMarker({ product, isSelected, onClick }: MapPriceMarkerProps) {
   const colors = getMarkerColor(product.category);
-  const position = product.mapPosition!;
 
   return (
     <button
       type="button"
       onClick={onClick}
-      style={{ top: position.top, left: position.left }}
-      className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center transition-all duration-300 ${
+      className={`flex flex-col items-center transition-all duration-300 ${
         isSelected ? 'scale-115' : 'hover:scale-105'
       }`}
     >

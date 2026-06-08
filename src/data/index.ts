@@ -47,9 +47,8 @@ export const initialProducts: Product[] = [
     distance: 'A 800m de ti',
     distanceWalk: '12 min caminando',
     seller: sellerAna,
-    latOffset: 50,
-    lngOffset: -30,
-    mapPosition: { top: '50%', left: '60%' },
+    lat: -16.4997,
+    lng: -68.1323,
     likes: 14,
     highlighted: true
   },
@@ -65,9 +64,8 @@ export const initialProducts: Product[] = [
     distance: 'A solo 150 metros de ti',
     distanceWalk: '2 min caminando',
     seller: sellerCarlos,
-    latOffset: 65,
-    lngOffset: -40,
-    mapPosition: { top: '65%', left: '40%' },
+    lat: -16.5042,
+    lng: -68.1489,
     likes: 42,
     highlighted: true
   },
@@ -83,9 +81,8 @@ export const initialProducts: Product[] = [
     distance: 'A 600m de ti',
     distanceWalk: '3 min caminando',
     seller: sellerCarlos,
-    latOffset: 35,
-    lngOffset: 25,
-    mapPosition: { top: '42%', left: '55%' },
+    lat: -16.4963,
+    lng: -68.1456,
     likes: 29
   },
   {
@@ -100,9 +97,8 @@ export const initialProducts: Product[] = [
     distance: 'A 300m de ti',
     distanceWalk: '3 min caminando',
     seller: sellerAna,
-    latOffset: 28,
-    lngOffset: 20,
-    mapPosition: { top: '30%', left: '75%' },
+    lat: -16.4978,
+    lng: -68.1401,
     likes: 48
   },
   {
@@ -117,9 +113,8 @@ export const initialProducts: Product[] = [
     distance: 'A 2.5km de ti',
     distanceCar: '8 min en auto',
     seller: sellerJuan,
-    latOffset: 60,
-    lngOffset: 30,
-    mapPosition: { top: '72%', left: '30%' },
+    lat: -16.5068,
+    lng: -68.1278,
     likes: 19
   },
   {
@@ -134,9 +129,8 @@ export const initialProducts: Product[] = [
     distance: 'A 500m de ti',
     distanceWalk: '1 min caminando',
     seller: sellerJuan,
-    latOffset: 30,
-    lngOffset: -10,
-    mapPosition: { top: '35%', left: '25%' },
+    lat: -16.4942,
+    lng: -68.1534,
     likes: 31
   },
   {
@@ -151,9 +145,8 @@ export const initialProducts: Product[] = [
     distance: 'A 150m de ti',
     distanceWalk: '1 min caminando',
     seller: sellerAna,
-    latOffset: 20,
-    lngOffset: -15,
-    mapPosition: { top: '38%', left: '45%' },
+    lat: -16.5015,
+    lng: -68.1367,
     likes: 15
   },
   {
@@ -168,9 +161,8 @@ export const initialProducts: Product[] = [
     distance: 'A 800m de ti',
     distanceWalk: '8 min caminando',
     seller: sellerAna,
-    latOffset: 45,
-    lngOffset: 10,
-    mapPosition: { top: '55%', left: '85%' },
+    lat: -16.5031,
+    lng: -68.1423,
     likes: 22
   },
   {
@@ -185,9 +177,8 @@ export const initialProducts: Product[] = [
     distance: 'A 300m de ti',
     distanceWalk: '5 min caminando',
     seller: sellerCarlos,
-    latOffset: 55,
-    lngOffset: -20,
-    mapPosition: { top: '28%', left: '75%' },
+    lat: -16.4956,
+    lng: -68.1312,
     likes: 18,
     highlighted: true
   },
@@ -203,9 +194,8 @@ export const initialProducts: Product[] = [
     distance: 'A 1.2km de ti',
     distanceWalk: '12 min caminando',
     seller: sellerAna,
-    latOffset: 33,
-    lngOffset: 15,
-    mapPosition: { top: '68%', left: '58%' },
+    lat: -16.5089,
+    lng: -68.1445,
     likes: 6
   },
   
@@ -222,7 +212,8 @@ export const initialProducts: Product[] = [
     distance: 'A 200m de ti',
     distanceWalk: '1 min caminando',
     seller: sellerAna,
-    mapPosition: { top: '32%', left: '50%' },
+    lat: -16.5003,
+    lng: -68.1489,
     likes: 54
   },
   {
@@ -237,7 +228,8 @@ export const initialProducts: Product[] = [
     distance: 'A 450m de ti',
     distanceWalk: '3 min caminando',
     seller: sellerJuan,
-    mapPosition: { top: '40%', left: '68%' },
+    lat: -16.5021,
+    lng: -68.1356,
     likes: 72
   },
   {
@@ -252,7 +244,8 @@ export const initialProducts: Product[] = [
     distance: 'A 800m de ti',
     distanceWalk: '6 min caminando',
     seller: sellerCarlos,
-    mapPosition: { top: '58%', left: '72%' },
+    lat: -16.4988,
+    lng: -68.1478,
     likes: 89
   }
 ];
