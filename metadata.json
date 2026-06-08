@@ -1,0 +1,8 @@
+{
+  "name": "AlLado - Descubrimiento Local",
+  "description": "Plataforma de descubrimiento e intercambio hyper-local 'AlLado' con flujos de onboarding interactivos, mapa con marcadores activos, mapa interactivo, simulación de chat con vendedores y publicación de artículos en tu zona.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
