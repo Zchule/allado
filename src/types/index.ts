@@ -12,11 +12,6 @@ export interface Seller {
   levelGold: boolean;
 }
 
-export interface MapPinPosition {
-  top: string;
-  left: string;
-}
-
 export interface Product {
   id: string;
   title: string;
@@ -31,9 +26,8 @@ export interface Product {
   distanceCar?: string; // e.g., "8 min en auto"
   locationName?: string;
   seller: Seller;
-  latOffset?: number; // visual mapping offsets
-  lngOffset?: number;
-  mapPosition?: MapPinPosition;
+  lat?: number;
+  lng?: number;
   likes?: number;
   highlighted?: boolean;
 }

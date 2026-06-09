@@ -15,9 +15,6 @@ export const MAP_FILTER_CHIPS: { id: MapFilterId; label: string; actionable: boo
   { id: 'nuevo', label: 'Nuevo', actionable: true },
 ];
 
-export const MAP_IMAGE_URL =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuA7X3Jy3Ew4m-j_BgFDyRMPa27g-N4MbIBDGGQSTTDQOSeRhDTCl9db_8eQFnKfX6-F175XjJB-sIsrGWTP6jwkGAg6q8kLQRtYfoQK6h7A5qomtIyVDEc3gbL8kcLc7DxatPBIMA1k4lu3LJB0PQvMaiZoduGG4CzJE-J2DIS8bKO--jxRVdK9KT3t-i7BSpFXUP5lBbondnvKeWPV5cEsWFWM7ThEKUrmZI261ZiSF81YX2QGN9znnr6cfLSgqORCvt-Yoj-V078';
-
 export function formatPriceLabel(product: Product): string {
   if (product.price >= 1000) {
     return `${product.currency} ${product.price.toLocaleString()}`;
@@ -60,28 +57,22 @@ export function filterProductsByChip(
   products: Product[],
   activeFilter: MapFilterId
 ): Product[] {
-  const withPosition = products.filter((p) => p.mapPosition);
+  const withCoords = products.filter((p) => p.lat != null && p.lng != null);
 
-  if (!activeFilter) return withPosition;
+  if (!activeFilter) return withCoords;
 
   if (activeFilter === 'dist500') {
-    return withPosition.filter((p) => parseDistanceMeters(p.distance) <= 500);
+    return withCoords.filter((p) => parseDistanceMeters(p.distance) <= 500);
   }
   if (activeFilter === 'dist1km') {
-    return withPosition.filter((p) => parseDistanceMeters(p.distance) <= 1000);
+    return withCoords.filter((p) => parseDistanceMeters(p.distance) <= 1000);
   }
   if (activeFilter === 'nuevo') {
-    return withPosition.filter((p) => p.condition === 'nuevo' || p.condition === 'como nuevo');
+    return withCoords.filter((p) => p.condition === 'nuevo' || p.condition === 'como nuevo');
   }
   if (activeFilter === 'usado') {
-    return withPosition.filter((p) => p.condition === 'usado' || p.condition === 'bueno');
+    return withCoords.filter((p) => p.condition === 'usado' || p.condition === 'bueno');
   }
 
-  return withPosition;
-}
-
-export function getDefaultMapPosition(index: number): { top: string; left: string } {
-  const top = 25 + (index * 11) % 55;
-  const left = 20 + (index * 17) % 65;
-  return { top: `${top}%`, left: `${left}%` };
+  return withCoords;
 }
